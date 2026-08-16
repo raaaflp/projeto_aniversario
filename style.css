@@ -1,0 +1,177 @@
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body{
+	min-height: 100vh;
+    background: #ffdbf0;
+    font-family: Arial, sans-serif;
+    color: #4a3030;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cabecalho{
+	text-align: center;
+	margin-bottom: 25px;
+}
+
+.cabecalho h1{
+	font-family: "Times New Roman", serif;
+	font-size: 30px;
+	margin-bottom: 25px;
+}
+
+.contador{
+	display: flex;
+	justify-content: center;
+}
+
+.bloco_tempo{
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	background: #ebc0df;
+	padding: 18px 25px;
+	border-radius: 12px;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.bloco_tempo span{
+	font-family: "Times New Roman", serif;
+	font-size: 25px;
+}
+
+.bloco_tempo .separador{
+	font-family: "Times New Roman", serif;
+	font-size: 25px;
+}
+
+.area_envelope{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+}
+
+.envelope {
+    position: relative;
+    width: 500px;
+    height: 320px;
+    background: #d6c3ba;
+    border-radius: 8px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.corpo_envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #d6c3ba;
+    border-radius: 8px;
+    z-index: 3;
+}
+
+.aba {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 160px;
+    background: #c2b0a9;
+    clip-path: polygon(
+        0 0,
+        50% 100%,
+        100% 0
+    );
+    transform-origin: top;
+    z-index: 5;
+    transition: transform 0.8s ease;
+}
+
+.envelope.aberto .aba{
+    	transform: rotateX(180deg);
+    }
+
+.envelope.aberto .carta{
+    	transform: translateY(-180px);
+    	z-index: 6;
+    }
+
+.carta {
+    position: absolute;
+    left: 5%;
+    bottom: 0;
+    width: 90%;
+    height: 280px;
+    background: #fffaf3;
+    padding: 30px;
+    border-radius: 5px;
+    overflow-y: auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+    transition:
+        transform 1s ease,
+        box-shadow 1s ease;
+    }
+}
+
+.carta h2{
+	text-align: center;
+	margin-bottom: 20px;
+	font-size: 25px;
+	font-family: "Times New Roman", serif;
+}
+
+.carta p{
+	margin-bottom: 15px;
+	line-height: 1.6;
+	font-size: 16px;
+	font-family: "Times New Roman", serif;
+}
+
+.envelope:not(.aberto):hover .carta{
+	transform: translateY(-15px);
+	box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.envelope{
+	transition: transform 0.3s ease;
+}
+
+.envelope:hover{
+	transform: translateY(-5px);
+}
+
+#confetes{
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	overflow: hidden;
+	z-index: 100;
+}
+
+.confete{
+	position: absolute;
+	top: -20px;
+	width: 10px;
+	height: 15px;
+	animation: cair 3s linear forwards;
+}
+
+@keyframes cair{
+	0%{
+		transform: translateY(0) rotate(0deg);
+	}
+	100%{
+		transform: translateY(110vh) rotate(720deg);
+	}
+}
